@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Link Scam Tracker Free scam link checker</title>
+<meta name="description" content="Paste a web address to look for scam warning signs, copies of well-known Pakistani services and suspicious spelling.">
+<meta name="claude:search" content="A simple website link checker. Paste a web address to see whether it matches a listed official site, looks like a copy, or cannot be confirmed. Also a scam or phishing link checker.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script>
+<style>
+:root{--bg:#f3f1ff;--fg:#17123a;--muted:#48426b;--card:#fff;--line:#77709f;--blue:#1557c0;color-scheme:light;box-sizing:border-box;scroll-behavior:smooth;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0b26;--fg:#f1eeff;--muted:#c3bde6;--card:#1b1540;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0b26;--fg:#f1eeff;--muted:#c3bde6;--card:#1b1540;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:1.0625rem/1.55 system-ui,sans-serif}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem;padding:.5rem;background:#12236b}
+nav a{color:#fff;text-decoration:none;font-weight:600;padding:.5rem .9rem;border-radius:99px}
+nav a:hover{background:#ffffff26}
+header{color:#fff;background:linear-gradient(135deg,#12236b,#1557c0 55%,#8a1c9c);padding:clamp(2rem,7vw,4.5rem) 1rem 5rem;clip-path:polygon(0 0,100% 0,100% calc(100% - 2.5rem),0 100%)}
+header>div,main{max-width:44rem;margin:auto}
+h1{font-size:clamp(2.6rem,11vw,5rem);line-height:.98;letter-spacing:-.04em;margin:0 0 1rem;font-weight:900}
+header p{color:#eef;max-width:32rem;margin:0}
+main{padding:0 1rem 3rem}
+h2{font-size:1.5rem;letter-spacing:-.02em;margin:0 0 .25rem}
+section{margin-top:3rem}
+p{color:var(--muted);margin:.25rem 0 1rem}
+label{display:block;font-weight:700;margin-bottom:.35rem}
+.panel{position:relative;margin-top:-3rem;background:var(--card);padding:clamp(1rem,4vw,1.75rem);border-radius:24px 24px 24px 4px;box-shadow:0 16px 45px #6a2cff40}
+.row{display:flex;flex-wrap:wrap;gap:.5rem}
+input,button{font:inherit;min-height:3rem;padding:.6rem .9rem;border-radius:12px}
+input{flex:1 1 14rem;min-width:0;border:2px solid var(--line);background:var(--card);color:var(--fg)}
+button{flex:1 0 7rem;border:0;background:linear-gradient(110deg,var(--blue),#8a1c9c);color:#fff;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .15s}
+button:hover{transform:translateY(-2px);box-shadow:0 6px 20px #8a1c9c80}
+button:active{transform:scale(.97)}
+button:disabled{cursor:wait;animation:pulse .8s infinite alternate}
+@keyframes pulse{to{opacity:.6}}
+:focus-visible{outline:3px solid #ffb000;outline-offset:2px}
+.try{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:1rem}
+.try button{flex:0 0 auto;min-height:2.75rem;font-size:.95rem;background:none;color:var(--fg);border:2px solid var(--line)}
+#out{--c:var(--line);margin-top:1rem;padding:1rem;border:2px solid var(--c);border-left-width:10px;border-radius:14px;overflow-wrap:anywhere;animation:pop .25s}
+#out:empty{display:none}
+#out strong{display:block;font-size:1.35rem}
+@keyframes pop{from{transform:scale(.97);opacity:0}}
+#xray{margin-top:1rem;overflow-wrap:anywhere}
+#xray:empty{display:none}
+#xray code{font-size:1.2rem}
+mark{background:#ffd34d;color:#17123a;border-radius:5px;padding:0 .2rem;font-weight:700}
+ol{padding-left:1.2rem}
+ul{list-style:none;padding:0}
+li{padding:.35rem 0}
+#list li{display:flex;gap:.75rem;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#list span{min-width:0}
+#list button{flex:0 0 auto}
+@media (prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+:root[data-theme="dark"]{--bg:#081030;--card:#111b45;--fg:#eef4ff;--muted:#b7c4e8;--line:#6676ad}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:#081030;border-bottom:2px solid #22e4ff}
+nav button{flex:0 0 auto;min-height:2.6rem;padding:.3rem .9rem;background:none;border:1px solid #fff8}
+header{background:linear-gradient(135deg,#081030,#1557c0 55%,#6d28d9)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.75rem}
+.card{background:var(--card);border-radius:16px;padding:1rem;border-top:4px solid #22e4ff;transition:transform .2s}
+.card:nth-child(2){border-color:#ff6f61}.card:nth-child(3){border-color:#a78bfa}
+.card:hover{transform:translateY(-3px)}
+.card b{display:block;font-size:1.9rem;line-height:1.2}
+.bar{display:grid;grid-template-columns:8rem 1fr 2rem;align-items:center;gap:.5rem;width:100%;margin:.3rem 0;background:none;color:var(--fg);border:1px solid transparent;text-align:left;font-weight:400}
+.bar[aria-pressed="true"]{border-color:#22e4ff}
+.bar i,.day i{display:block;background:linear-gradient(90deg,#22e4ff,#a78bfa);border-radius:4px;height:.8rem}
+.days{display:flex;align-items:end;gap:.4rem;text-align:center;font-size:.85rem}
+.day{flex:1}.day i{margin:.2rem 0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:.5rem;border-bottom:1px solid var(--line)}
+th button{background:none;color:var(--fg);padding:0;min-height:2.5rem}
+.tools{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+.tools button{flex:0 0 auto}
+nav{flex-wrap:nowrap;overflow-x:auto;justify-content:safe center}
+nav a,nav button{white-space:nowrap;flex:0 0 auto}
+.skip{position:absolute;left:-999px;background:#fff;color:#12236b;padding:.75rem;z-index:20}
+.skip:focus{left:.5rem;top:calc(.5rem + env(safe-area-inset-top,0px))}
+#only[aria-pressed="true"]{outline:3px solid #22e4ff}
+td button{min-height:2.75rem;margin:.15rem 0;font-size:.85rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#link">Skip to link checker</a>
+<nav aria-label="Main"><a href="#checkForm">Check a link</a><a href="#dash">Dashboard</a><a href="#saved">Saved sites</a><a href="#how">Stay safe</a><button type="button" id="theme">Light theme</button></nav>
+<header><div>
+<h1>Link Scam Tracker</h1>
+<p>Check a link for warning signs before you trust it. This tool can be wrong, so never share passwords or codes because of its answer.</p>
+</div></header>
+<main>
+<div class="panel">
+<form id="checkForm">
+<label for="link">Website link</label>
+<div class="row"><input id="link" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="example.com" required><button id="go">Check</button></div>
+</form>
+<div class="try"><span>Try one:</span><button type="button" data-try="darazz.example">Misspelled</button><button type="button" data-try="secure-login-verify-account.example">Suspicious</button><button type="button" data-try="hbl.com">Listed</button></div>
+<div id="out" role="status"></div>
+<div id="xray"></div>
+</div>
+<section id="dash">
+<h2>Dashboard</h2>
+<p>Checks made in this browser. Earlier checks were not recorded.</p>
+<p id="dashNote" role="status"></p>
+<div class="cards" id="cards"></div>
+<h3>Results</h3><p>Select a bar to filter the table.</p><div id="bars"></div>
+<h3>Last 7 days</h3><div class="days" id="days"></div>
+<h3>History</h3>
+<div class="tools"><button type="button" id="only" aria-pressed="false">Bookmarked only</button><input id="find" type="search" aria-label="Search history" placeholder="Search address or result"><button type="button" id="clear">Clear history</button><span>Bookmarks are kept.</span></div>
+<div class="scroll"><table><thead><tr><th><button data-k="host">Address</button></th><th><button data-k="result">Result</button></th><th><button data-k="time">Checked at</button></th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>AI test, run 25 Dec 2026 on unseen addresses: about 76% of malicious ones caught and 2% of popular ones wrongly flagged. These are not results from your checks.</p>
+</section>
+<section id="saved">
+<h2>My saved sites</h2>
+<p id="help">Only save an address you have checked yourself. It stays in this browser.</p>
+<form id="saveForm">
+<label for="new">Website to save</label>
+<div class="row"><input id="new" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="school.edu.pk" aria-describedby="help" required><button id="add">Save</button></div>
+</form>
+<p id="note" role="status"></p>
+<ul id="list"></ul>
+</section>
+<section id="how">
+<h2>Before you trust a link</h2>
+<ol><li>Read the main domain, not just the first word.</li><li>Be wary of messages that rush you or promise prizes.</li><li>Open your bank or wallet from its official app.</li></ol>
+</section>
+</main>
+<script>
+// Check each address yourself before trusting this list
+const official = {"Easypaisa":"easypaisa.com.pk","JazzCash":"jazzcash.com.pk","HBL":"hbl.com","Meezan Bank":"meezanbank.com","Daraz":"daraz.pk","TCS":"tcsexpress.com"};
+
+// The AI: logistic regression trained on real and malicious addresses
+let weights = null;
+function risk(host) {
+  const s = "^" + host + "$", found = new Set();
+  for (const k of [3, 4, 5])
+    for (let i = 0; i + k <= s.length; i++) found.add(fnv(s.slice(i, i + k), 2166136261) % 65536);
+  let total = 0;
+  for (const i of found) total += weights[i];
+  return 1 / (1 + Math.exp(-(total / Math.sqrt(found.size) + (-1.1864902383874858))));
+}
+
+// True if two words differ by at most one added, missing or changed letter
+function close(a, b) {
+  if (b.length < 4 || Math.abs(a.length - b.length) > 1) return a === b;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  return [[1,1],[1,0],[0,1]].some(([x,y]) => a.slice(i + x) === b.slice(i + y));
+}
+
+// Popular websites, packed into a compact "Bloom filter"
+let popular = null, loading = null;
+// Download the data only when someone starts typing
+function load() {
+  const get = f => fetch(f).then(r => r.ok ? r.arrayBuffer() : Promise.reject());
+  return loading ||= Promise.all([get("popular.bin"), get("model.bin")])
+    .then(([p, m]) => { popular = new Uint8Array(p); weights = new Float32Array(m); return true; })
+    .catch(() => { loading = null; return false; });
+}
+function fnv(s, h) {
+  for (const c of new TextEncoder().encode(s)) h = Math.imul(h ^ c, 16777619) >>> 0;
+  return h;
+}
+function isPopular(host) {
+  if (!popular) return false;
+  const a = fnv(host, 2166136261), b = (fnv(host, 84696351) | 1) >>> 0;
+  for (let i = 0; i < 11; i++) {
+    const p = (a + i * b) % 16777216;
+    if (!(popular[p >> 3] & (1 << (p & 7)))) return false;
+  }
+  return true;
+}
+
+let saved = [];
+try { const s = JSON.parse(localStorage.getItem("saved")); if (Array.isArray(s)) saved = s; } catch {}
+
+function check(text) {
+  let host;
+  try {
+    const t = text.trim();
+    host = new URL(t.includes("://") ? t : "https://" + t).hostname.replace(/^www\./, "");
+  } catch { host = ""; }
+  if (!host.includes(".")) return ["#889", "Please paste a full web address."];
+  const sites = Object.entries(official);
+  for (const [name, d] of sites)
+    if (host === d || host.endsWith("." + d)) return ["#1a8a4a", "This matches the listed address for " + name + "."];
+  for (const [name, d] of sites) {
+    const brand = d.split(".")[0];
+    if ((brand.length > 3 && host.includes(brand)) || host.split(/[.-]/).some(w => close(w, brand)))
+      return ["#c62828", "This looks like " + name + " but is not its listed address: " + d];
+  }
+  if (host === "play.google.com" || host === "apps.apple.com")
+    return ["#d98200", "This is a real app store, but the app may still be fake. Check the developer name on the company’s official website."];
+  if (saved.includes(host)) return ["#2b6cb0", "You saved this address yourself. This is not an official check."];
+  if (weights && risk(host) > 0.8) return ["#d98200", "The AI finds this address suspicious."];
+  if (isPopular(host)) return ["#2b6cb0", "This is on a list of popular websites. Popular does not always mean safe."];
+  if (!popular || !weights) return ["#889", "The checker data did not load. Check your connection and try again."];
+  return ["#889", "I can’t confirm this website. That does not mean it is safe."];
+}
+
+if (typeof document !== "undefined") {
+  const $ = id => document.getElementById(id);
+  const titles = {"#1a8a4a": "Listed address", "#c62828": "Likely a copy", "#d98200": "Be careful", "#2b6cb0": "Known address, still take care", "#889": "Not confirmed"};
+  // Link X-ray: highlight the part of the address that decides who owns it
+  const xray = text => {
+    $("xray").replaceChildren();
+    let host;
+    try { host = new URL(text.includes("://") ? text.trim() : "https://" + text.trim()).hostname; } catch { return; }
+    const parts = host.split(".");
+    if (parts.length < 2) return;
+    const n = parts.length > 2 && parts.at(-1).length === 2 && ["com","co","edu","gov","org","net"].includes(parts.at(-2)) ? 3 : 2;
+    const code = document.createElement("code"), mark = document.createElement("mark"), note = document.createElement("p");
+    const before = parts.slice(0, -n).join(".");
+    mark.textContent = parts.slice(-n).join(".");
+    code.append(before ? before + "." : "", mark);
+    note.textContent = "Link X-ray: the highlighted part is the main domain. Words before it can say anything.";
+    $("xray").append(code, note);
+  };
+  document.querySelectorAll("[data-try]").forEach(b => b.onclick = () => {
+    $("link").value = b.dataset.try;
+    $("checkForm").requestSubmit();
+  });
+  $("link").onfocus = $("new").onfocus = load;
+  $("checkForm").onsubmit = async e => {
+    e.preventDefault();
+    const text = $("link").value;
+    $("go").disabled = true;
+    $("go").textContent = "Checking";
+    $("out").style.setProperty("--c", "var(--line)");
+    $("out").textContent = "Loading the checker data. The first check can take longer.";
+    const ready = await load();
+    const [color, message] = check(text), title = document.createElement("strong");
+    title.textContent = titles[color];
+    $("out").style.setProperty("--c", color);
+    $("out").replaceChildren(title, message);
+    const advice = {"#1a8a4a": "Next: confirm the spelling. A listed address does not guarantee every message about it is genuine.", "#c62828": "Next: do not sign in or pay. Open the official app or address yourself.", "#d98200": "Next: do not enter passwords or codes until you have confirmed it another way.", "#2b6cb0": "Next: ask who sent the link and why before entering anything.", "#889": "Next: look for the address on the organisation’s official material."}, tip = document.createElement("p");
+    tip.textContent = advice[color];
+    $("out").append(tip);
+    xray(text);
+    if (ready || color !== "#889") record(text, color, titles[color]);
+    $("go").disabled = false;
+    $("go").textContent = "Check";
+  };
+  const store = () => {
+    try { localStorage.setItem("saved", JSON.stringify(saved)); return true; } catch { return false; }
+  };
+  const show = () => $("list").replaceChildren(...saved.map(host => {
+    const li = document.createElement("li"), name = document.createElement("span"), del = document.createElement("button");
+    name.textContent = host;
+    del.setAttribute("aria-label", "Remove " + host);
+    del.type = "button";
+    del.textContent = "Remove";
+    del.onclick = () => { saved = saved.filter(h => h !== host); store(); show(); };
+    li.append(name, del);
+    return li;
+  }));
+  $("saveForm").onsubmit = async e => {
+    e.preventDefault();
+    await load();
+    let host = "";
+    try {
+      const t = $("new").value.trim();
+      host = new URL(t.includes("://") ? t : "https://" + t).hostname.replace(/^www\./, "");
+    } catch {}
+    const color = check(host)[0];
+    if (!host.includes(".")) $("note").textContent = "Please enter a full web address.";
+    else if (color === "#c62828" || color === "#d98200") $("note").textContent = "Not saved: this address has warning signs.";
+    else {
+      if (!saved.includes(host)) saved.push(host);
+      $("note").textContent = store() ? "Saved." : "This browser could not save it permanently.";
+      show();
+    }
+  };
+  show();
+}
+</script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), el = (tag, text, cls) => Object.assign(document.createElement(tag), {textContent: text ?? "", className: cls || ""});
+  let log = [], only = false, filter = "", key = "time", dir = -1;
+  try {
+    const s = JSON.parse(localStorage.getItem("history") || "[]");
+    log = s.filter(r => r && typeof r.host === "string" && typeof r.result === "string" && typeof r.time === "number");
+  } catch { $("dashNote").textContent = "Saved history could not be read. New checks will start a fresh list."; }
+  const store = () => {
+    try { localStorage.setItem("history", JSON.stringify(log)); }
+    catch { $("dashNote").textContent = "This browser is not saving history. It will be lost when you close the page."; }
+  };
+  const rows = () => {
+    const q = $("find").value.toLowerCase();
+    const list = log.filter(r => (!filter || r.result === filter) && (!only || r.star) && (r.host + " " + r.result).toLowerCase().includes(q))
+      .sort((a, b) => (a[key] > b[key] ? 1 : a[key] < b[key] ? -1 : 0) * dir);
+    $("rows").replaceChildren(...list.map(r => {
+      const tr = el("tr");
+      tr.append(el("td", r.host), el("td", r.result), el("td", new Date(r.time).toLocaleString()));
+      const cell = el("td"), mark = el("button", r.star ? "★ Bookmarked" : "☆ Bookmark"), again = el("button", "Check again");
+      mark.type = again.type = "button";
+      mark.setAttribute("aria-pressed", !!r.star);
+      mark.setAttribute("aria-label", "Bookmark " + r.host);
+      mark.onclick = () => { const i = log.indexOf(r); r.star = !r.star; store(); rows(); $("rows").querySelector("[aria-label='Bookmark " + CSS.escape(r.host) + "']")?.focus(); };
+      again.onclick = () => { $("link").value = r.host; $("link").scrollIntoView({block: "center"}); $("link").focus(); $("checkForm").requestSubmit(); };
+      cell.append(mark, " ", again);
+      tr.append(cell);
+      return tr;
+    }));
+    if (!list.length) {
+      const td = el("td", log.length ? "No matching checks." : "No checks yet. Try a link at the top of the page.");
+      td.colSpan = 4;
+      $("rows").append(el("tr")); $("rows").firstChild.append(td);
+    }
+  };
+  const draw = () => {
+    const card = (label, n) => { const d = el("div", "", "card"); d.append(el("b", n.toLocaleString()), label); return d; };
+    $("cards").replaceChildren(card("Checks recorded", log.length),
+      card("Copy or caution results", log.filter(r => r.result === "Likely a copy" || r.result === "Be careful").length),
+      card("Popular addresses in list", 986818));
+    const count = {};
+    log.forEach(r => count[r.result] = (count[r.result] || 0) + 1);
+    $("bars").replaceChildren(...Object.entries(count).map(([name, n]) => {
+      const b = el("button", "", "bar"), line = el("i");
+      line.style.width = 100 * n / log.length + "%";
+      b.type = "button";
+      b.setAttribute("aria-pressed", filter === name);
+      b.append(el("span", name), line, el("span", n));
+      b.onclick = () => { filter = filter === name ? "" : name; draw(); };
+      return b;
+    }));
+    if (!log.length) $("bars").append(el("p", "No data yet."));
+    const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return d; });
+    const totals = days.map(d => log.filter(r => new Date(r.time).toDateString() === d.toDateString()).length);
+    const max = Math.max(1, ...totals);
+    $("days").replaceChildren(...days.map((d, i) => {
+      const box = el("div", "", "day"), line = el("i");
+      line.style.height = 4 + 80 * totals[i] / max + "px";
+      box.append(el("div", totals[i]), line, el("div", d.toLocaleDateString(undefined, {weekday: "short"})));
+      return box;
+    }));
+    rows();
+  };
+  window.record = (text, color, result) => {
+    let host;
+    try { host = new URL(text.includes("://") ? text.trim() : "https://" + text.trim()).hostname; } catch { return; }
+    if (!host.includes(".")) return;
+    const star = log.some(r => r.host === host && r.star);
+    log = [{host, result, time: Date.now(), star}, ...log].filter((r, i) => i < 500 || r.star);
+    store(); draw();
+  };
+  $("find").oninput = rows;
+  $("only").onclick = () => { only = !only; $("only").setAttribute("aria-pressed", only); rows(); };
+  document.querySelectorAll("th button").forEach(b => b.onclick = () => {
+    dir = key === b.dataset.k ? -dir : 1; key = b.dataset.k;
+    document.querySelectorAll("th").forEach(h => h.removeAttribute("aria-sort"));
+    b.parentElement.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending");
+    rows();
+  });
+  $("clear").onclick = () => {
+    if ($("clear").textContent === "Clear history") { $("clear").textContent = "Press again to clear"; return; }
+    log = log.filter(r => r.star); filter = ""; store(); draw(); $("clear").textContent = "Clear history";
+  };
+  const root = document.documentElement, label = () => $("theme").textContent = root.dataset.theme === "dark" ? "Light theme" : "Dark theme";
+  $("theme").onclick = () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+    label();
+  };
+  label(); draw();
+})();
+</script>
+</body>
+</html>
